@@ -11,7 +11,7 @@ const About = () => {
       <Navbar/>
       <Heroimg2 
         heading="ABOUT ME" 
-        text="Full-Stack Python Developer & AI/ML Engineer"
+        text="Full Stack QA Engineer / Full Stack Developer"
       />
       <AboutContent/>
       <Footer/>

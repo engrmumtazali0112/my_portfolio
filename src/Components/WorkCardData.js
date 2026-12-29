@@ -11,6 +11,10 @@ import financeaiCover from "../assets/projects/financeai-1-hero.png";
 import aiVisibilityCover from "../assets/projects/ai-visibility-1-hero.png";
 import sufrahCover from "../assets/projects/sufrah-1-hero.png";   // ← single import
 import jobBoardImage from "../assets/jobboard-1-homepage.png";
+import flowHero from "../assets/projects/flow-avid-care-1-hero.png";
+import flowLaptop from "../assets/projects/flow-avid-care-2-laptop.png";
+import flowTablet from "../assets/projects/flow-avid-care-3-ipad.png";
+import flowMobile from "../assets/projects/flow-avid-care-4-iphone.png";
 
 // ===== EXISTING PROJECT IMAGES =====
 import QuizGame from "../assets/QuizGame.JPG";
@@ -43,6 +47,18 @@ const ProjectCardData = [
     year: "2026",
     duration: "10 Months",
     stack: ["React", "Node.js", "PostgreSQL", "Stripe", "Microsoft Teams"],
+  },
+  {
+    imgsrc: flowHero,
+    gallery: [flowMobile, flowHero, flowLaptop, flowTablet],
+    title: "Flow by Avid Care",
+    text: "Full-stack care-coordination platform serving multi-tenant clinics, validated end-to-end across role-based access control, AI-assisted documentation drafts (Flow Operator), eligibility verification, care-plan management, and Stripe billing.",
+    view: "/work/flow-by-avid-care",
+    source: "", // private project, no public repo
+    category: "Healthcare · Care Coordination (CCM/PCM)",
+    categories: ["web"],
+    year: "2026",
+    stack: ["React.js", "Node.js / Express", "PostgreSQL", "Stripe", "Multi-tenant RBAC", "Playwright"],
   },
   {
     imgsrc: axonCover,

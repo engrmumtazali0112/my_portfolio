@@ -29,20 +29,22 @@ const Education = () => {
 const experiences = [
   {
     id: "truebluebio",
-    company: "True Blue Bio",
-    role: "SQA Engineer / Full Stack",
-    type: "Part-time",
-    period: "Present",
+    company: "True Blue Bio (Private) Limited",
+    role: "Full Stack QA Engineer / Full Stack Developer",
+    type: "Full-time",
+    period: "April 2026 – Present",
     location: "Rawalpindi, Pakistan",
     current: true,                     // ← green CURRENT badge
     summary:
-      "Software quality assurance across web and mobile applications for a B2B lab supply platform with 24 modules and 100+ features.",
+      "Building and maintaining full-stack web and mobile applications for the IT Department's production systems.",
     achievements: [
+      "Developed Node.js/Express APIs, React.js frontends, and PostgreSQL databases for production systems.",
+      "Owned end-to-end feature delivery including Stripe, SMTP, and Microsoft Teams integrations.",
+      "Implemented JWT authentication and a 21-permission role-based access control system.",
+      "Collaborated with cross-functional teams using Git, Docker, and GitHub Actions CI/CD.",
       "Executed 150+ end-to-end workflows across catalog, checkout, invoicing, and payments.",
-      "Filed and triaged prioritized bugs (P0–P2) with severity classification.",
-      "Contributed to QA process improvements and structured test documentation.",
     ],
-    tech: ["QA Testing", "Postman", "Playwright", "Jira", "SQL"],
+    tech: ["Node.js", "React.js", "PostgreSQL", "Docker", "Playwright", "Postman"],
     color: "#ec4899",
     icon: <FaBriefcase />,
   },
@@ -51,37 +53,18 @@ const experiences = [
     company: "Wonder Crafts",
     role: "Full Stack AI/ML Developer",
     type: "Full-time",
-    period: "May 2026 — Present",
+    period: "November 2025 – March 2026",
     location: "Lahore, Pakistan",
     current: false,                    // ← removed green badge here
     summary:
-      "Building scalable web applications and production-ready RESTful APIs using Django, FastAPI, and React.js across the full development lifecycle.",
+      "Built scalable web applications and production-ready RESTful APIs using Django, FastAPI, and React.js, and integrated AI/ML features into production workflows.",
     achievements: [
       "Awarded Certificate of Appreciation by CTO Bilal Saeed for outstanding contribution.",
-      "Shipping production features on tight timelines across cross-functional teams.",
+      "Shipped production features on tight timelines across cross-functional teams.",
       "Implemented robust authentication, authorization, and data validation for enterprise apps.",
     ],
     tech: ["Django", "FastAPI", "React.js", "PostgreSQL", "Docker", "AWS"],
     color: "#4f46e5",
-    icon: <FaBriefcase />,
-  },
-  {
-    id: "virevo",
-    company: "Virevo S.r.l.",
-    role: "Full Stack Developer",
-    type: "Remote · Contract",
-    period: "Dec 2025 — Apr 2026",
-    location: "Dekali, Italy (Remote)",
-    current: false,
-    summary:
-      "Delivered international client projects using Django, FastAPI, React.js, and Next.js with AWS deployments and Docker containerization.",
-    achievements: [
-      "Received Certificate of Appreciation within 5 months — first international recognition.",
-      "Collaborated with Italian stakeholders across time zones to ship scalable solutions.",
-      "Built high-performance, production-grade APIs serving real client workloads.",
-    ],
-    tech: ["Django", "FastAPI", "Next.js", "AWS", "Docker", "PostgreSQL"],
-    color: "#06b6d4",
     icon: <FaBriefcase />,
   },
   {
@@ -101,6 +84,25 @@ const experiences = [
     ],
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Git"],
     color: "#22c55e",
+    icon: <FaBriefcase />,
+  },
+  {
+    id: "virevo",
+    company: "Virevo S.r.l.",
+    role: "Full Stack Developer",
+    type: "Full-time (Remote)",
+    period: "December 2024 – August 2025",
+    location: "Italy (Remote)",
+    current: false,
+    summary:
+      "Delivered international client projects using Django, FastAPI, React.js, and Next.js with AWS deployments and Docker containerization.",
+    achievements: [
+      "Received Certificate of Appreciation within 8 months — first international recognition.",
+      "Collaborated with Italian stakeholders across time zones to ship scalable solutions.",
+      "Built high-performance, production-grade APIs serving real client workloads.",
+    ],
+    tech: ["Django", "FastAPI", "Next.js", "AWS", "Docker", "PostgreSQL"],
+    color: "#06b6d4",
     icon: <FaBriefcase />,
   },
   {
@@ -128,30 +130,12 @@ const experiences = [
   const education = [
     {
       id: "bscs",
-      degree: "BS Computer Software Engineering",
-      school: "University of Engineering & Technology, Mardan",
-      period: "2021 — 2025",
+      degree: "Bachelor of Science in Computer Software Engineering",
+      school: "University of Engineering and Technology, Mardan",
+      period: "2021 – 2025",
       score: "CGPA 3.42 / 4.0",
       icon: <FaGraduationCap />,
       color: "#4f46e5",
-    },
-    {
-      id: "fsc",
-      degree: "FSc Pre-Engineering",
-      school: "Govt. Post Graduate College, Mardan",
-      period: "2019 — 2021",
-      score: "718 / 1100",
-      icon: <FaGraduationCap />,
-      color: "#06b6d4",
-    },
-    {
-      id: "matric",
-      degree: "Matriculation (Science)",
-      school: "Govt. Higher Secondary School, Mian Khan, Mardan",
-      period: "2017 — 2019",
-      score: "912 / 1100",
-      icon: <FaGraduationCap />,
-      color: "#22c55e",
     },
   ];
 

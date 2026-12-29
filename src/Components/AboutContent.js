@@ -1,10 +1,12 @@
 // src/Components/AboutContent.js
 import { Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
+import profileData from "../data/profileData";
 import "./AboutContentStyles.css";
 import profileImg from "../assets/profile.jpg";
 
 const AboutContent = () => {
+  const { currentRole } = profileData;
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -13,7 +15,7 @@ const AboutContent = () => {
 
   const highlights = [
     { icon: "💼", label: "Experience", value: "2+ Years" },
-    { icon: "🌍", label: "Clients Served", value: "PK · IT · US" },
+    { icon: "🌍", label: "Clients Served", value: "PK · IT · UAE" },
     { icon: "🏆", label: "Projects Shipped", value: "22+ Delivered" },
     { icon: "⭐", label: "Certifications", value: "7+ Earned" },
   ];
@@ -30,15 +32,15 @@ const AboutContent = () => {
               <img
                 src={profileImg}
                 className="profile-img"
-                alt="Mumtaz Ali — Full Stack Developer"
+                alt={`Mumtaz Ali — ${currentRole.title}`}
               />
               
             </div>
 
             <div className="profile-info">
               <h2 className="profile-name">Mumtaz Ali</h2>
-              <p className="profile-title">Full-Stack AI/ML Developer</p>
-              <p className="profile-subtitle">Python · MERN · DevOps</p>
+              <p className="profile-title">{currentRole.title}</p>
+              <p className="profile-subtitle">JavaScript/TypeScript · Python · QA Automation</p>
 
               <div className="profile-stats">
                 {highlights.map((item, index) => (
@@ -80,15 +82,15 @@ const AboutContent = () => {
               <div className="block-text">
                 <h3>Who I Am</h3>
                 <p>
-                  I'm <strong>Mumtaz Ali</strong> — a Full-Stack AI/ML Developer
-                  based in <strong>Islamabad · Lahore, Pakistan</strong>, working
-                  with clients across <strong>Pakistan, Italy, and the US</strong>.
-                  Currently employed at <strong>Wonder Crafts</strong> (Lahore) as a
-                  Full-Stack AI/ML Developer, and shipping QA + engineering work
-                  for <strong>True Blue Bio</strong> (Rawalpindi), a B2B
-                  laboratory-supply SaaS platform. I have <strong>2+ years</strong>{" "}
-                  of hands-on experience delivering production web apps, RESTful
-                  APIs, and AI-powered systems.
+                  I'm <strong>Mumtaz Ali</strong> — a {currentRole.title} based in{" "}
+                  <strong>Islamabad · Lahore, Pakistan</strong>. I work full-time
+                  at <strong>{currentRole.company}</strong> in Rawalpindi (April
+                  2026 – Present), on its B2B laboratory-supply platform. I have{" "}
+                  <strong>2+ years</strong> of experience with clients across{" "}
+                  <strong>Pakistan, Italy, and the UAE</strong>. Before this I was
+                  a Full Stack AI/ML Developer at Wonder Crafts (Nov 2025 – Mar
+                  2026) and a Full Stack Developer at Virevo S.r.l., Italy (Dec
+                  2024 – Aug 2025).
                 </p>
               </div>
             </div>
@@ -98,18 +100,20 @@ const AboutContent = () => {
               <div className="block-text">
                 <h3>Technical Excellence</h3>
                 <p>
-                  My core stack is <strong>Python</strong> (Django, Flask,
-                  FastAPI) and <strong>JavaScript</strong> (React, Next.js,
-                  Node.js), backed by PostgreSQL, MongoDB, MySQL, and Redis. On the
-                  AI/ML side, I work with{" "}
+                  My core stack is <strong>JavaScript/TypeScript</strong>{" "}
+                  (React.js, Next.js, Node.js/Express) and{" "}
+                  <strong>Python</strong> (Django, FastAPI), backed by
+                  PostgreSQL, MySQL, and MongoDB. On the QA side, I test with{" "}
                   <span className="highlight-tech">
-                    PyTorch, TensorFlow, LangChain, Hugging Face
+                    Playwright (TypeScript), Selenium WebDriver, Cypress, Jest,
+                    and Postman
                   </span>
-                  , RAG pipelines, LLM integrations, and computer vision using{" "}
-                  <span className="highlight-tech">OpenCV and YOLO</span>. I also
-                  build mobile apps in Flutter and native Android, and I bring QA
-                  experience (Playwright, Postman, manual + automation) to every
-                  project I ship.
+                  , combining manual and automated testing with RBAC and
+                  multi-tenant security validation. I use{" "}
+                  <strong>Claude</strong> (API, MCP integration) for AI-assisted
+                  development, and I review and validate the AI-generated code. I
+                  also build AI/ML features with PyTorch, TensorFlow, LangChain,
+                  and OpenCV, and mobile apps in Flutter and native Android.
                 </p>
               </div>
             </div>
@@ -159,9 +163,7 @@ const AboutContent = () => {
                   from UET Mardan (CGPA 3.42/4.0). I've received{" "}
                   <strong>Certificates of Appreciation</strong> from Wonder Crafts
                   (issued by CTO Bilal Saeed) and Virevo S.r.l. Italy (issued by
-                  CEO Amini Mogtaba) within 5 months of joining — plus an
-                  Achievement certificate from Axaura Tech for MERN internship
-                  completion. My work has driven measurable outcomes: 99.9% API
+                  CEO Amini Mogtaba). My work has driven measurable outcomes: 99.9% API
                   uptime across 500+ daily transactions, 25% task-completion uplift
                   for 1,000+ citizens, and reduced incident response by ~3 hours
                   per cycle for 2,500+ residents.
@@ -179,9 +181,11 @@ const AboutContent = () => {
                     AI/ML models and production-grade applications
                   </span>{" "}
                   — building RAG systems, LLM-powered features, and vision-based
-                  tools that ship to real users. I'm currently open to{" "}
-                  <strong>freelance projects</strong> and{" "}
-                  <strong>full-time roles</strong> in full-stack engineering,
+                  tools that ship to real users. Alongside my full-time
+                  role, I'm open to{" "}
+                  <strong>freelance projects</strong>,{" "}
+                  <strong>collaborations</strong>, and{" "}
+                  <strong>select opportunities</strong> in full-stack engineering,
                   AI/ML engineering, or backend development (remote or onsite in
                   Islamabad / Lahore).
                 </p>

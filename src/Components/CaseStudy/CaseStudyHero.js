@@ -66,7 +66,9 @@ const CaseStudy = () => {
 
             {/* CTA — Visit Site if liveUrl exists, otherwise GitHub */}
             <div className="cs-hero-actions">
-              {p.liveUrl ? (
+              {p.isPrivate ? (
+                <span className="cs-private">Private / Case Study</span>
+              ) : p.liveUrl ? (
                 <a
                   href={p.liveUrl}
                   target="_blank"
@@ -94,6 +96,26 @@ const CaseStudy = () => {
             </div>
           </div>
         </header>
+
+        {/* ===== GALLERY (only for projects that define one) ===== */}
+        {p.gallery && (
+          <section className="cs-section">
+            <span className="cs-section-eyebrow">Gallery</span>
+            <h2 className="cs-section-title">A look inside</h2>
+            <div className="cs-gallery">
+              {p.gallery.map((g) => (
+                <figure key={g.title} className={`cs-shot cs-shot-${g.shape}`}>
+                  <img src={g.img} alt={`${p.title}: ${g.title}`} loading="lazy" />
+                  <figcaption>
+                    <strong>{g.title}</strong>
+                    <span>{g.text}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {p.galleryNote && <p className="cs-gallery-note">{p.galleryNote}</p>}
+          </section>
+        )}
 
         {/* ===== OVERVIEW ===== */}
         <section className="cs-section">

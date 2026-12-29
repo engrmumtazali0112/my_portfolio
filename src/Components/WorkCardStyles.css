@@ -143,6 +143,7 @@
 .project-card-image {
   width: 100%;
   aspect-ratio: 16 / 10;
+  position: relative;
   overflow: hidden;
   background: var(--bg-muted);
   flex-shrink: 0;
@@ -158,6 +159,20 @@
 
 .project-card:hover .project-card-image img {
   transform: scale(1.04);
+}
+
+/* Shown only on cards that have a gallery */
+.project-card-gallery-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-body);
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 /* Body */

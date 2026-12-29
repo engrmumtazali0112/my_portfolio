@@ -28,8 +28,8 @@ const Footer = () => {
               <h2>Mumtaz Ali</h2>
             </div>
             <p className="brand-tagline">
-              Full-Stack AI/ML Developer — building production web apps, APIs,
-              and AI-powered systems for clients worldwide.
+              Full Stack QA Engineer / Full Stack Developer — building and
+              testing production web apps, APIs, and AI-powered systems for clients worldwide.
             </p>
             <p className="brand-location">
               <FaMapMarkerAlt />

@@ -1,9 +1,12 @@
 /* src/Components/BioStyle.css */
+/* Colors come from src/theme.css tokens, so light and dark both work.
+   Small accent text uses --accent-hover: it is the accent shade that keeps
+   AA contrast on these backgrounds in both themes. */
 .bio-section {
-  background: #f8f9fb;
-  padding: 90px 24px;
-  border-top: 1px solid #eef1f5;
-  border-bottom: 1px solid #eef1f5;
+  background: var(--bg-soft);
+  padding: 104px 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .bio-container {
@@ -13,95 +16,168 @@
 
 .bio-grid {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 60px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 72px;
   align-items: start;
-  margin-bottom: 60px;
+  margin-bottom: 64px;
 }
 
 .section-eyebrow {
   display: inline-block;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 0.82rem;
-  color: #4f46e5;
-  background: #eef2ff;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
   padding: 6px 12px;
   border-radius: 6px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .section-title {
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-  line-height: 1.25;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.2;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
   letter-spacing: -0.02em;
   margin: 0;
+  text-wrap: balance;
 }
 
 .section-title .accent {
-  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-blue) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.bio-right { display: flex; flex-direction: column; gap: 18px; }
+/* Current role */
+.bio-role {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 32px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.bio-role-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.bio-role-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  flex-shrink: 0;
+}
+
+.bio-role-title {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bio-role-company {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent-hover);
+}
+
+.bio-role-meta {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.bio-right { display: flex; flex-direction: column; gap: 22px; }
 
 .bio-text {
   font-size: 1.02rem;
   line-height: 1.75;
-  color: #475569;
+  color: var(--text-body);
   margin: 0;
 }
-.bio-text strong { color: #0f172a; font-weight: 600; }
+.bio-text-lead { font-size: 1.14rem; line-height: 1.7; }
+.bio-text strong { color: var(--text); font-weight: 600; }
 
 .bio-link {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 8px;
-  color: #4f46e5;
+  color: var(--accent-hover);
   font-weight: 600;
-  font-size: 0.95rem;
-  margin-top: 8px;
-  transition: gap 0.2s ease;
+  font-size: 1rem;
+  padding: 10px 0;
+  border-radius: 4px;
+  transition: gap 0.2s ease, color 0.2s ease;
 }
-.bio-link:hover { gap: 14px; }
+.bio-link:hover { gap: 14px; color: var(--text); }
+.bio-link:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 4px;
+}
 
+/* Stats: one panel; the 1px gaps show the border color as dividers */
 .bio-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding-top: 40px;
-  border-top: 1px solid #e5e7eb;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .bio-stat {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  padding: 28px 26px;
+  background: var(--surface);
+  transition: background-color 0.2s ease;
 }
+.bio-stat:hover { background: var(--surface-hover); }
 
 .bio-stat-value {
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text);
   letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .bio-stat-label {
-  font-size: 0.85rem;
-  color: #64748b;
+  font-size: 0.88rem;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 @media screen and (max-width: 900px) {
-  .bio-grid { grid-template-columns: 1fr; gap: 30px; }
-  .bio-stats { grid-template-columns: repeat(2, 1fr); }
+  .bio-section { padding: 80px 24px; }
+  .bio-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-bottom: 48px; }
+  .bio-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media screen and (max-width: 480px) {
   .bio-section { padding: 60px 18px; }
-  .bio-stat-value { font-size: 1.5rem; }
+  .bio-role { padding: 18px; }
+  .bio-text-lead { font-size: 1.06rem; }
+  .bio-stat { padding: 20px 18px; }
+  .bio-stat-value { font-size: 1.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-link,
+  .bio-stat { transition: none; }
 }

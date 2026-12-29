@@ -98,6 +98,7 @@ const Work = () => {
                 year={val.year}
                 duration={val.duration}
                 stack={val.stack}
+                gallery={val.gallery}
               />
             ))
           )}
