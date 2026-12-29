@@ -132,14 +132,13 @@
   box-shadow: 0 12px 32px rgba(79, 70, 229, 0.4);
 }
 
-.cs-private {
-  padding: 13px 24px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg-muted);
-  color: var(--text-body);
-  font-size: 0.95rem;
-  font-weight: 600;
+.cs-visit-btn:active {
+  transform: translateY(0);
+}
+
+.cs-visit-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 /* Hero image — device frame */

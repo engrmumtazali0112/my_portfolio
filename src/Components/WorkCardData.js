@@ -34,6 +34,9 @@ import yycPage2 from "../assets/projects/yesyoucount-page-2.png";
 import yycPage3 from "../assets/projects/yesyoucount-page-3.png";
 import yycPage4 from "../assets/projects/yesyoucount-page-4.png";
 
+// Flow live address: shared by the project card and the case study page
+export const FLOW_LIVE_URL = "https://frontend-production-a2d2d.up.railway.app";
+
 const ProjectCardData = [
   {
     imgsrc: tbbCover,
@@ -54,7 +57,8 @@ const ProjectCardData = [
     title: "Flow by Avid Care",
     text: "Full-stack care-coordination platform serving multi-tenant clinics, validated end-to-end across role-based access control, AI-assisted documentation drafts (Flow Operator), eligibility verification, care-plan management, and Stripe billing.",
     view: "/work/flow-by-avid-care",
-    source: "", // private project, no public repo
+    liveUrl: FLOW_LIVE_URL,
+    source: "", // no public repo
     category: "Healthcare · Care Coordination (CCM/PCM)",
     categories: ["web"],
     year: "2026",

@@ -71,15 +71,17 @@ import flowLaptop from "../../assets/projects/flow-avid-care-2-laptop.png";
 import flowTablet from "../../assets/projects/flow-avid-care-3-ipad.png";
 import flowMobile from "../../assets/projects/flow-avid-care-4-iphone.png";
 
+import { FLOW_LIVE_URL } from "../WorkCardData";
+
 const caseStudies = [
   {
     slug: "flow-by-avid-care",
     accent: "#e11d6b",
     title: "Flow by Avid Care",
     tagline: "Full-stack care-coordination platform serving multi-tenant clinics, validated end-to-end across role-based access, AI-assisted drafts, eligibility, care plans and Stripe billing.",
-    liveUrl: "",
+    liveUrl: FLOW_LIVE_URL,
+    liveLabel: "Visit Site",
     sourceUrl: "",
-    isPrivate: true, // no public URL or repo: shows a label instead of a link
     category: "Healthcare Care Coordination & Multi-Tenant QA Platform",
     year: "2026",
     cover: flowHero,
