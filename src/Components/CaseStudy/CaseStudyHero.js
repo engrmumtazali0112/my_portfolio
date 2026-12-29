@@ -66,16 +66,14 @@ const CaseStudy = () => {
 
             {/* CTA — Visit Site if liveUrl exists, otherwise GitHub */}
             <div className="cs-hero-actions">
-              {p.isPrivate ? (
-                <span className="cs-private">Private / Case Study</span>
-              ) : p.liveUrl ? (
+              {p.liveUrl ? (
                 <a
                   href={p.liveUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="cs-visit-btn"
                 >
-                  View Live Site <FaExternalLinkAlt />
+                  {p.liveLabel || "View Live Site"} <FaExternalLinkAlt aria-hidden="true" />
                 </a>
               ) : (
                 <a

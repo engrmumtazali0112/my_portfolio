@@ -2,6 +2,7 @@
 import "./WorkCardStyles.css";
 import React from "react";
 import { Link } from "react-router-dom";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 const MAX_PILLS = 4;
 
@@ -13,7 +14,17 @@ const WorkCard = (props) => {
   const extraCount = stack.length - MAX_PILLS;
 
   const CardWrapper = ({ children }) =>
-    isExternal ? (
+    props.liveUrl ? (
+      // Two links: the card opens the case study, the button opens the live site
+      <div className="project-card">
+        <Link
+          to={props.view}
+          className="project-card-cover"
+          aria-label={`${props.title} case study`}
+        />
+        {children}
+      </div>
+    ) : isExternal ? (
       <a
         href={props.view}
         target="_blank"
@@ -67,6 +78,18 @@ const WorkCard = (props) => {
               </span>
             )}
           </div>
+        )}
+
+        {props.liveUrl && (
+          <a
+            href={props.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-card-live"
+            aria-label={`Visit the ${props.title} site (opens in a new tab)`}
+          >
+            Visit Site <FaExternalLinkAlt aria-hidden="true" />
+          </a>
         )}
       </div>
     </CardWrapper>

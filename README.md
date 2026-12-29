@@ -666,12 +666,13 @@ Lets visitors send a message that arrives in the owner's Gmail inbox.
 2. **Client-side validation** checks the required fields and the email format.
 3. On submit, the browser calls **EmailJS** with the service ID, template ID and public key.
 4. EmailJS sends the message to the owner's inbox.
-5. The visitor sees a **success screen**.
+5. The visitor sees a **success screen**, or an error with a fallback email link if sending fails.
 
 **Rules and behavior**
 
 - Invalid input is blocked before anything is sent, with inline error messages.
-- The success screen is shown **even if EmailJS fails**. The inbox only receives the message if delivery succeeds (see Known Issues).
+- The success screen is shown only when EmailJS accepts the message. On failure, the visitor's text stays in the form.
+- An optional file (PDF, DOC, DOCX, PNG, JPG or ZIP, up to 5 MB) can be selected. The file is attached when `REACT_APP_EMAILJS_ATTACHMENT_MAX_KB` is set and the file is within it. Otherwise only its name, size and type are sent, and the form says so.
 
 ### 5.10 Theme, Animations and Responsiveness
 
@@ -769,6 +770,7 @@ There is no database. Content is stored in JavaScript modules.
 REACT_APP_EMAILJS_SERVICE_ID=your_service_id
 REACT_APP_EMAILJS_TEMPLATE_ID=your_template_id
 REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
+REACT_APP_EMAILJS_ATTACHMENT_MAX_KB=
 ```
 
 ```js
@@ -953,7 +955,7 @@ Test locally with `npx serve -s build` and run Lighthouse in Chrome DevTools.
 | Unknown routes render a blank page | Visitors who mistype a URL see nothing | Add a catch-all `*` route with a 404 page |
 | `.HEIC` images in `src/assets/` do not render in browsers | Broken images | Convert to `.jpg` or `.png` |
 | No Open Graph or Twitter Card tags | Plain link previews when shared | Add meta tags to `public/index.html` |
-| Success screen shows even if EmailJS fails | Visitor may think a failed message was sent | Show an error state and a fallback email address |
+| Contact form sends only the attachment's name until EmailJS attachments are set up | Visitors must email the file separately | Follow the attachment setup in section 9.1 of `DOCUMENTATION.md` |
 
 ### 12.3 Roadmap
 
@@ -964,7 +966,7 @@ Test locally with `npx serve -s build` and run Lighthouse in Chrome DevTools.
 - [ ] Blog / Insights section
 - [ ] Dark mode toggle
 - [ ] Multi-language support (English / Urdu)
-- [ ] EmailJS error handling and spam protection
+- [ ] Contact form spam protection
 
 ### 12.4 Contributing
 

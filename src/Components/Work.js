@@ -99,6 +99,7 @@ const Work = () => {
                 duration={val.duration}
                 stack={val.stack}
                 gallery={val.gallery}
+                liveUrl={val.liveUrl}
               />
             ))
           )}

@@ -114,7 +114,7 @@ Since there's only one application, "communication" is between components:
 - **Routes** under `src/Routes/` wrap each page with shared layout (`Navbar` + content + `Footer`).
 - **Components** in `src/Components/` are consumed by Routes.
 - **Data** lives in `src/Components/WorkCardData.js` (project list) and `src/data/profileData.js` (profile facts) — imported directly, no API calls.
-- **EmailJS** is initialized in `public/index.html` with the public key, then invoked from `src/Components/Form.js`.
+- **EmailJS** is invoked from `src/Components/Form.js`, which passes the public key with each send.
 
 ### 3.3 Environments and Runtime
 
@@ -124,7 +124,7 @@ Since there's only one application, "communication" is between components:
 | Production build | `npm run build` → `/build` directory |
 | Static host | Vercel (production on `main`) |
 | Node version | ≥ 14 (tested on Node 18) |
-| Env vars | None required (EmailJS keys are public, hard-coded in `Form.js`) |
+| Env vars | `REACT_APP_EMAILJS_SERVICE_ID`, `REACT_APP_EMAILJS_TEMPLATE_ID`, `REACT_APP_EMAILJS_PUBLIC_KEY` (see `.env.example`) |
 | Automated tests | Not configured (manual testing + Lighthouse) |
 
 ---
@@ -374,12 +374,12 @@ A "git commit"-style academic record:
   - Email: matches `/^\S+@\S+\.\S+$/`
   - Subject: not empty
   - Message: not empty
-- EmailJS uses hardcoded service/template/public keys:
-  - Service: `21dmbcs124`
-  - Template: `template_9pkkqa9`
-  - Public key: `gP5gF9RPdQC3gvB-c`
-- **Fallback behavior:** Even if EmailJS fails (rate-limited, offline), the form shows the success screen. This is intentional — the user should never see a failure on a portfolio contact form.
-- Form state is cleared after submission regardless of success/failure.
+- EmailJS reads its service/template/public keys from environment variables at build time:
+  - Service: `REACT_APP_EMAILJS_SERVICE_ID`
+  - Template: `REACT_APP_EMAILJS_TEMPLATE_ID`
+  - Public key: `REACT_APP_EMAILJS_PUBLIC_KEY`
+- **Failure behavior:** If EmailJS fails (rate-limited, offline), the form shows an error with a fallback `mailto:` link and keeps what the visitor typed. Form state is cleared only after a successful send.
+- **File upload (optional):** PDF, DOC, DOCX, PNG, JPG or ZIP, up to 5 MB. The file is attached when `REACT_APP_EMAILJS_ATTACHMENT_MAX_KB` is set and the file is within it. Otherwise only its name, size and type are sent, and the form says so. See 9.1.
 
 ---
 
@@ -460,7 +460,7 @@ A "git commit"-style academic record:
 2. Reads Services section on `/` or `/services`.
 3. Clicks "Purchase Now" on the Standard tier → routed to `/contact`.
 4. Fills out name, email, subject, message.
-5. Submits → success screen shown.
+5. Submits → success screen shown (or an error with an email link if sending fails).
 6. EmailJS delivers to inbox within seconds.
 7. Mumtaz replies within 24 hours.
 
@@ -546,9 +546,13 @@ There is no database. All data is in static JavaScript objects.
 ### 9.1 EmailJS
 
 - **Purpose:** Contact form → email delivery
-- **Mode:** Client-side (public key in `public/index.html`)
+- **Mode:** Client-side (public key set at build time)
 - **Config file:** `src/Components/Form.js`
-- **Failure handling:** Shows success screen anyway; user never sees an error
+- **Failure handling:** Shows an error with a fallback email link
+- **Attachment setup:**
+  1. Use a paid EmailJS plan. Limits checked December 2026: Personal 500 KB, Professional 2 MB, Business 30 MB.
+  2. In the template's Attachments tab, add a **Form File Attachment** with parameter name `attachment` and filename `{{attachment_name}}`.
+  3. Set `REACT_APP_EMAILJS_ATTACHMENT_MAX_KB` to `500`, `2048` or `5120` to match the plan, then rebuild. Set it only after steps 1 and 2, because the form trusts it when it tells visitors their file was sent.
 
 ### 9.2 Vercel
 
@@ -584,14 +588,14 @@ No Stripe, no Analytics, no CMS, no backend APIs. Keeps the site fast and cost-f
 
 - **Static site** — no runtime failures possible
 - **CDN** — Vercel edge network delivers assets globally
-- **Fallback form** — success screen shows even if EmailJS fails
+- **Contact form fallback** — a `mailto:` link is shown if EmailJS fails
 - **No database** — nothing to corrupt or back up
 
 ### 10.3 Error Handling
 
 - **404s** — React Router has no catch-all; unknown routes render an empty page. (Can be improved with a `/NotFound` route.)
 - **Broken images** — no fallback; images should always exist in `src/assets/`
-- **EmailJS failure** — silently swallowed; success screen shown
+- **EmailJS failure** — error message with a fallback email link; form contents are kept
 
 ---
 
