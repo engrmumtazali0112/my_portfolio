@@ -5,105 +5,65 @@ import './ExperienceStyles.css';
 const Experience = () => {
   const experiences = [
     {
-      company: "Digital Empowerment Network (DEN)",
-      role: "Full-Stack Python Developer & AI/ML Engineer",
-      period: "2022 - Present",
-      location: "Pakistan",
+      company: "True Blue Bio (Private) Limited",
+      role: "Full Stack QA Engineer / Full Stack Developer",
+      period: "April 2026 – Present",
+      location: "Rawalpindi, Pakistan",
       type: "Full-time",
-      description: "Specializing in scalable web applications and cutting-edge AI solutions.",
+      description: "Building and maintaining full-stack web and mobile applications for the IT Department's production systems.",
       achievements: [
-        "Built full-stack applications using Django, Flask, and FastAPI",
-        "Developed RESTful APIs and integrated AI/ML models",
-        "Implemented CI/CD pipelines and Docker containerization",
-        "Led development of multiple production-ready projects"
+        "Developed Node.js/Express APIs, React.js frontends, and PostgreSQL databases for production systems",
+        "Owned end-to-end feature delivery including Stripe, SMTP, and Microsoft Teams integrations",
+        "Implemented JWT authentication and a 21-permission role-based access control system",
+        "Collaborated with cross-functional teams using Git, Docker, and GitHub Actions CI/CD"
       ],
       icon: "💼",
       color: "from-blue-500 to-cyan-500"
     },
     {
-      company: "EcodeCamp",
-      role: "Python Development Intern",
-      period: "Sep 2024 - Oct 2024",
-      location: "Virtual",
-      type: "Internship",
-      description: "Completed intensive virtual internship specializing in data analysis and backend programming.",
+      company: "Wonder Crafts",
+      role: "Full Stack AI/ML Developer",
+      period: "November 2025 – March 2026",
+      location: "Lahore, Pakistan",
+      type: "Full-time",
+      description: "Integrated AI and machine learning features into production web workflows.",
       achievements: [
-        "Mastered data analysis with Pandas and NumPy",
-        "Built backend systems using Python and Django",
-        "Completed multiple real-world projects",
-        "Received excellent performance rating"
+        "Built scalable web applications and production-ready RESTful APIs using Django, FastAPI, and React.js",
+        "Integrated AI/ML features into production workflows",
+        "Implemented robust authentication, authorization, and data validation",
+        "Delivered high-quality features on tight timelines with cross-functional teams"
       ],
-      icon: "🎓",
+      icon: "🤖",
       color: "from-purple-500 to-pink-500"
     },
     {
-      company: "EcodeCamp",
-      role: "Python Developer Intern",
-      period: "Earlier 2024",
-      location: "Virtual",
-      type: "Internship",
-      description: "Focused on Python development and data manipulation techniques.",
+      company: "Virevo S.r.l.",
+      role: "Full Stack Developer",
+      period: "December 2024 – August 2025",
+      location: "Italy (Remote)",
+      type: "Full-time (Remote)",
+      description: "Delivered international client projects with Django, FastAPI, React.js, and Next.js.",
       achievements: [
-        "Developed Python scripts for automation",
-        "Worked on data manipulation projects",
-        "Implemented web scraping solutions",
-        "Enhanced backend development skills"
-      ],
-      icon: "🐍",
-      color: "from-green-500 to-teal-500"
-    },
-    {
-      company: "Digital Empowerment Network (DEN)",
-      role: "Full Stack Development Intern",
-      period: "12-Week Program",
-      location: "Pakistan",
-      type: "Internship",
-      description: "Intensive 12-week program mastering full-stack development skills.",
-      achievements: [
-        "Completed comprehensive full-stack curriculum",
-        "Built end-to-end web applications",
-        "Collaborated on team projects",
-        "Gained hands-on industry experience"
+        "Built international client projects using Django, FastAPI, React.js, and Next.js with AWS deployments and Docker containerization",
+        "Delivered high-performance, scalable full-stack solutions collaborating with Italian and international stakeholders across time zones",
+        "Received Certificate of Appreciation for exceptional Full-Stack Development within 8 months of joining"
       ],
       icon: "🚀",
-      color: "from-orange-500 to-red-500"
+      color: "from-green-500 to-teal-500"
     }
   ];
 
   const education = [
     {
-      degree: "BSc in Computer Science",
-      institution: "University of Engineering and Technology Mardan",
-      period: "2021 - 2025",
+      degree: "Bachelor of Science in Computer Software Engineering",
+      institution: "University of Engineering and Technology, Mardan",
+      period: "2021 – 2025",
       location: "Mardan, Pakistan",
       icon: "🎓",
       highlights: [
-        "Specialized in Software Engineering",
-        "Focus on AI/ML and Full-Stack Development",
-        "Participated in programming competitions",
-        "Active member of tech communities"
-      ]
-    },
-    {
-      degree: "FSc (Pre-Engineering)",
-      institution: "Govt Post Graduate College Mardan",
-      period: "2019 - 2021",
-      location: "Mardan, Pakistan",
-      icon: "📚",
-      highlights: [
-        "Foundation in Mathematics and Physics",
-        "Strong analytical skills development"
-      ]
-    },
-    {
-      degree: "O-LEVEL",
-      institution: "Govt Higher Secondary School Mian Khan",
-      period: "2017 - 2019",
-      location: "Pakistan",
-      icon: "🏫",
-      highlights: [
-        "Early education foundation",
-        "Academic excellence"
+        "CGPA: 3.42/4.0",
+        "Focus on Software Engineering, AI/ML, and Full-Stack Development",
+        "Participated in programming competitions and tech communities"
       ]
     }
   ];

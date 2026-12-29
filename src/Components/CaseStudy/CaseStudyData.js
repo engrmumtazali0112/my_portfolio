@@ -64,7 +64,52 @@ import yycPage1 from "../../assets/projects/yesyoucount-page-1.png";
 import yycPage2 from "../../assets/projects/yesyoucount-page-2.png";
 import yycPage3 from "../../assets/projects/yesyoucount-page-3.png";
 import yycPage4 from "../../assets/projects/yesyoucount-page-4.png";
+
+// ===== FLOW BY AVID CARE =====
+import flowHero from "../../assets/projects/flow-avid-care-1-hero.png";
+import flowLaptop from "../../assets/projects/flow-avid-care-2-laptop.png";
+import flowTablet from "../../assets/projects/flow-avid-care-3-ipad.png";
+import flowMobile from "../../assets/projects/flow-avid-care-4-iphone.png";
+
 const caseStudies = [
+  {
+    slug: "flow-by-avid-care",
+    accent: "#e11d6b",
+    title: "Flow by Avid Care",
+    tagline: "Full-stack care-coordination platform serving multi-tenant clinics, validated end-to-end across role-based access, AI-assisted drafts, eligibility, care plans and Stripe billing.",
+    liveUrl: "",
+    sourceUrl: "",
+    isPrivate: true, // no public URL or repo: shows a label instead of a link
+    category: "Healthcare Care Coordination & Multi-Tenant QA Platform",
+    year: "2026",
+    cover: flowHero,
+    hero: flowHero,
+    role: "Full-Stack QA Engineer / Full-Stack Developer",
+    stack: ["React.js", "Vite", "Node.js / Express", "PostgreSQL", "Stripe", "Multi-tenant RBAC", "Playwright"],
+    gallery: [
+      { img: flowMobile, title: "Care coordination on mobile", text: "My Work: assigned items, counts and the action queue.", shape: "portrait" },
+      { img: flowHero, title: "One platform, every screen", text: "Staff & access, the administration overview and a patient's monthly review.", shape: "landscape" },
+      { img: flowLaptop, title: "Account access review", text: "Every account's role, practices and last sign-in, in the platform owner view.", shape: "landscape" },
+      { img: flowTablet, title: "AI Assist by practice", text: "Add-on status, draft permissions and monthly document use.", shape: "portrait" },
+    ],
+    galleryNote: "Names and contact details are replaced with sample data. Phone and tablet views are arranged from the desktop screens.",
+    overviewText:
+      "Flow by Avid Care helps clinics coordinate Chronic Care Management (CCM) and Principal Care Management (PCM) work across many organizations and practices. As Full-Stack QA Engineer / Full-Stack Developer, I validated the platform end-to-end: who can see and change what, how AI-assisted drafts reach a patient chart, and how eligibility, care plans, billing and AI credits behave.",
+    flow: [
+      "An organization registers and is approved, with its first practice",
+      "Administrators add staff and assign roles by practice",
+      "Care teams work through patient intake, eligibility, care plans and monthly reviews",
+      "Flow Operator turns staff input into drafts, and a person approves each item",
+      "Reports, billing and AI usage summarize activity by organization and practice",
+    ],
+    modules: [
+      { name: "Role-based access and tenant isolation", text: "Led QA across 9+ role-based test suites (100+ test cases) covering role-scoped access, patient isolation and cross-tenant data security." },
+      { name: "Flow Operator", text: "Verified AI-assisted drafts end-to-end: per-item human approval, zero silent chart writes, patient-identity clarification by name and date of birth, and attachment provenance." },
+      { name: "Eligibility, billing and AI credits", text: "Tested Stripe subscriptions, 30-day trials, volume pricing, AI credit metering with Super Admin overrides, and cross-organization metric reconciliation." },
+      { name: "CCM reports", text: "Validated the XLSX output parity of the automated CCM report generator." },
+      { name: "Defect triage", text: "Logged and triaged 15+ defects, prioritized by severity." },
+    ],
+  },
   {
   slug: "true-blue-bio",
   accent: "#2563eb",

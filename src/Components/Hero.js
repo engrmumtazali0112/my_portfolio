@@ -16,7 +16,7 @@ const Hero = () => {
         <div className="hero-content">
           <div className="hero-badge">
             <span className="hero-badge-dot" />
-            Available for freelance & full-time roles
+            Open to freelance, collaborations, and select opportunities
           </div>
 
           <h1 className="hero-heading">
@@ -29,13 +29,13 @@ const Hero = () => {
 
           <p className="hero-subheading">
             Based in <strong>Islamabad · Lahore</strong> and working with clients
-            across <strong>Pakistan, Italy, and the US</strong>. I specialize in{" "}
+            across <strong>Pakistan, Italy, and the UAE</strong>. I specialize in{" "}
             <strong>Python</strong> (Django, FastAPI),{" "}
             <strong>JavaScript</strong> (React, Next.js, Node), and{" "}
             <strong>applied ML</strong> (RAG, LLM integrations, computer vision) —
             with a strong DevOps foundation (Docker, AWS, CI/CD). Currently
-            working at <strong>True Blue Bio</strong> (Rawalpindi) and{" "}
-            <strong>Wonder Crafts</strong> (Lahore).
+            working full-time at <strong>True Blue Bio</strong> (Rawalpindi) as a{" "}
+            <strong>Full Stack QA Engineer / Full Stack Developer</strong>.
           </p>
 
           <div className="hero-actions">
@@ -48,8 +48,7 @@ const Hero = () => {
           <div className="hero-now">
             <span className="hero-now-dot" />
             <span>
-              Currently at <strong>True Blue Bio</strong> &amp;{" "}
-              <strong>Wonder Crafts</strong> · Open to new projects
+              Currently at <strong>True Blue Bio</strong> (Full-Time) · Open to new projects
             </span>
           </div>
 

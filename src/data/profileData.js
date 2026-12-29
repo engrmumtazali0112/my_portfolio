@@ -4,38 +4,46 @@
 
 const profileData = {
   name: "Mumtaz Ali",
-  title: "Full Stack AI/ML Developer",
+  title: "Full Stack QA Engineer / Full Stack Developer",
+  currentRole: {
+    title: "Full Stack QA Engineer / Full Stack Developer",
+    company: "True Blue Bio (Private) Limited",
+    place: "Rawalpindi, Pakistan",
+    type: "Full-Time",
+    period: "April 2026 – Present",
+  },
   location: "Lahore, Pakistan",
-  status: "available for work",
+  status: "open to freelance, collaborations, and select opportunities",
   email: "engrmumtazali01@gmail.com",
   phone: "+92 337 0690080",
   linkedin: "https://linkedin.com/in/mumtazali12",
   github: "https://github.com/engrmumtazali0112",
 
   terminalLines: [
-    { cmd: "whoami", out: "Mumtaz Ali — Full Stack AI/ML Developer" },
-    { cmd: "status", out: "available · Lahore, PK · remote-friendly" },
+    { cmd: "whoami", out: "Mumtaz Ali — Full Stack QA Engineer / Full Stack Developer" },
+    { cmd: "status", out: "open to freelance & collaborations · Lahore, PK · remote-friendly" },
     { cmd: "uptime --prod", out: "99.9% · 500+ req/day in production" },
   ],
 
   heroTagline:
-    "I build scalable web apps, production-grade APIs, and AI-powered systems — for local and international clients.",
+    "I build and test scalable web apps, production-grade APIs, and AI-powered systems — for local and international clients.",
 
   stats: [
-    { value: "2+", label: "years experience" },
-    { value: "20+", label: "projects shipped" },
-    { value: "99.9%", label: "prod uptime" },
-    { value: "4", label: "companies served" },
+    { value: "2+", label: "Years Experience" },
+    { value: "20+", label: "Projects Shipped" },
+    { value: "4", label: "Companies Served" },
+    { value: "99.9%", label: "Prod Uptime" },
   ],
 
   about:
-    "Results-driven Full Stack AI/ML Developer with 2+ years of hands-on experience delivering " +
-    "high-performance web applications, production-grade RESTful APIs, and AI-powered systems for " +
-    "local and international clients. Proficient in Python (Django, Flask, FastAPI) and JavaScript " +
-    "(React.js, Next.js, Node.js), with strong command of PostgreSQL, MongoDB, and MySQL. Experienced " +
-    "in building RAG pipelines, LLM integrations, and computer vision systems, alongside cloud " +
-    "infrastructure (AWS), Docker, and CI/CD automation. Known for taking full ownership of projects " +
-    "end-to-end and delivering on tight deadlines without sacrificing code quality.",
+    "Full Stack QA Engineer / Full Stack Developer working full-time at True Blue Bio (Private) Limited " +
+    "in Rawalpindi, with 2+ years of experience across Pakistan, Italy, and UAE clients. Builds with " +
+    "JavaScript/TypeScript, React.js, Next.js, Node.js/Express, and Python (Django, FastAPI) on PostgreSQL, " +
+    "MySQL, and MongoDB. Tests with Playwright (TypeScript), Selenium WebDriver, Cypress, Jest, and Postman, " +
+    "covering manual and automated testing, RBAC and multi-tenant security validation, and CI/CD with " +
+    "GitHub Actions and Docker. Uses Claude (API, MCP integration) for AI-assisted development, with review " +
+    "and validation of AI-generated code. Previously at Wonder Crafts and Virevo S.r.l. (Italy), with a " +
+    "Certificate of Appreciation from each.",
 
   skills: [
     {
@@ -49,6 +57,14 @@ const profileData = {
     {
       category: "Frontend",
       items: ["React.js", "Next.js", "Tailwind CSS", "HTML5 / CSS3"],
+    },
+    {
+      category: "QA & Testing",
+      items: ["Playwright (TypeScript)", "Selenium WebDriver", "Cypress", "Jest", "Postman / API testing", "Manual testing", "RBAC & multi-tenant security validation"],
+    },
+    {
+      category: "AI-Assisted Development",
+      items: ["Claude API", "MCP integration", "Review & validation of AI-generated code"],
     },
     {
       category: "AI / ML",
@@ -70,47 +86,41 @@ const profileData = {
 
   experience: [
     {
+      id: "e4b7d2",
+      date: "April 2026 – Present",
+      role: "Full Stack QA Engineer / Full Stack Developer",
+      company: "True Blue Bio (Private) Limited",
+      place: "Rawalpindi, Pakistan",
+      points: [
+        "Developed Node.js/Express APIs, React.js frontends, and PostgreSQL databases for production systems",
+        "Owned end-to-end feature delivery including Stripe, SMTP, and Microsoft Teams integrations",
+        "Implemented JWT authentication and a 21-permission role-based access control system",
+        "Collaborated with cross-functional teams using Git, Docker, and GitHub Actions CI/CD",
+      ],
+    },
+    {
       id: "a3f9c1",
-      date: "May 2026 — Present",
+      date: "November 2025 – March 2026",
       role: "Full Stack AI/ML Developer",
       company: "Wonder Crafts",
       place: "Lahore, Pakistan",
       points: [
-        "Building scalable web applications and production-ready RESTful APIs using Django, FastAPI, and React.js.",
-        "Collaborating cross-functionally to ship production-ready features on tight timelines.",
+        "Built scalable web applications and production-ready RESTful APIs using Django, FastAPI, and React.js",
+        "Integrated AI/ML features into production workflows",
+        "Implemented robust authentication, authorization, and data validation",
+        "Delivered high-quality features on tight timelines with cross-functional teams",
       ],
     },
     {
       id: "7e21bd",
-      date: "Dec 2025 — Apr 2026",
+      date: "December 2024 – August 2025",
       role: "Full Stack Developer",
       company: "Virevo S.r.l.",
       place: "Italy (Remote)",
       points: [
-        "Delivered international client projects using Django, FastAPI, React.js, and Next.js with AWS + Docker.",
-        "Collaborated with Italian and international stakeholders across time zones.",
-      ],
-    },
-    {
-      id: "51d0af",
-      date: "Aug 2025 — Dec 2025",
-      role: "Full Stack Developer Intern (MERN)",
-      company: "Axaura Tech",
-      place: "Pakistan",
-      points: [
-        "Built full-stack apps with React.js, Node.js, Express.js, and MongoDB end-to-end.",
-        "Followed clean code practices and Git-based collaborative workflows.",
-      ],
-    },
-    {
-      id: "0c88f4",
-      date: "Dec 2024 — Mar 2025",
-      role: "Full Stack Developer",
-      company: "Digital Empowerment Network",
-      place: "Pakistan",
-      points: [
-        "Built and deployed end-to-end web solutions applying industry-standard backend practices.",
-        "Delivered a community platform driving a 25% task-completion uplift across 1,000+ citizens.",
+        "Built international client projects using Django, FastAPI, React.js, and Next.js with AWS deployments and Docker containerization",
+        "Delivered high-performance, scalable full-stack solutions collaborating with Italian and international stakeholders across time zones",
+        "Received Certificate of Appreciation for exceptional Full-Stack Development within 8 months of joining",
       ],
     },
   ],
@@ -118,7 +128,7 @@ const profileData = {
   achievements: [
     "Reduced fire-hazard incident response time by ~3 hours per cycle via a real-time notification system serving 2,500+ residents.",
     "Optimized API infrastructure to process 500+ daily transactions at 99.9% uptime, saving ~$2,400/year in server retry costs.",
-    "Awarded Certificate of Appreciation at Virevo S.r.l. (Italy) within 5 months of joining.",
+    "Awarded Certificate of Appreciation at Virevo S.r.l. (Italy) within 8 months of joining.",
     "Awarded Certificate of Appreciation at Wonder Crafts by CTO Bilal Saeed.",
   ],
 
