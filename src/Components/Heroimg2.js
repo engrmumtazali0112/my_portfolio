@@ -1,4 +1,3 @@
-import "./Heroimg2Style.css"
 
 import React, { Component } from 'react'
 

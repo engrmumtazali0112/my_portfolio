@@ -1,0 +1,88 @@
+/* src/Components/PortraitCardStyles.css */
+
+.portrait-card {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+.portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 27px;
+}
+
+/* With a caption below, only the top corners of the photo are rounded */
+.portrait-frame:not(:last-child) .portrait-img { border-radius: 27px 27px 0 0; }
+
+/* ---------- Floating badges ---------- */
+.portrait-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--overlay);
+  color: var(--on-overlay);
+  border: 1px solid var(--overlay-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The top pair sits on the frame edge so it does not cover the wall poster */
+.portrait-top-left    { top: -16px; left: 24px; }
+.portrait-top-right   { top: -16px; right: 24px; }
+.portrait-upper-right { top: 30.5%; right: 14px; }
+.portrait-mid-left    { top: 38%; left: 14px; }
+.portrait-mid-right   { top: 52%; right: 14px; }
+.portrait-bottom-left { bottom: 14px; left: 14px; }
+.portrait-status      { bottom: 14px; right: 14px; }
+
+.portrait-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  flex-shrink: 0;
+}
+
+/* ---------- Caption ---------- */
+.portrait-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+/* ---------- About page variant ---------- */
+.portrait-compact { box-shadow: var(--shadow-md); }
+.portrait-compact .portrait-status { right: auto; left: 50%; transform: translateX(-50%); }
+
+@media screen and (max-width: 480px) {
+  .portrait-badge { padding: 6px 10px; font-size: 0.7rem; gap: 6px; }
+  .portrait-top-left,
+  .portrait-top-right { top: -13px; }
+  .portrait-bottom-left { bottom: 10px; left: 10px; }
+  .portrait-status { bottom: 10px; right: 10px; }
+  .portrait-caption { padding: 14px 16px; font-size: 0.88rem; }
+}

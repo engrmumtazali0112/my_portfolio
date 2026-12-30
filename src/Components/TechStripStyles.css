@@ -1,0 +1,31 @@
+/* src/Components/TechStripStyles.css */
+.tech-strip {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 26px 24px;
+}
+
+.tech-strip-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tech-strip-item {
+  padding: 7px 11px;
+  background: var(--bg-soft);
+  color: var(--text-body);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 480px) {
+  .tech-strip { padding: 22px 18px; }
+
+  .tech-strip-item { padding: 6px 12px; font-size: 0.8rem; }
+}

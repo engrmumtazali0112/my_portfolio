@@ -2,6 +2,7 @@
 import React from "react";
 import Navbar from "../Components/Navbar";
 import Hero from "../Components/Hero";
+import TechStrip from "../Components/TechStrip";
 import Bio from "../Components/Bio";
 import ServicesOffer from "../Components/ServicesOffer";
 import ServicesSection from "../Components/ServicesSection";
@@ -16,6 +17,7 @@ const Home = () => {
     <div className="home-page">
       <Navbar />
       <Hero />
+      <TechStrip />
       <Bio />
       <ServicesOffer />
       <ServicesSection showAllLink />

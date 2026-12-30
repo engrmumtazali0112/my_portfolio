@@ -35,6 +35,12 @@
   --danger:         #ef4444;
   --warning:        #f59e0b;
 
+  /* Text on accent fills, and pills over photos (same in both modes) */
+  --on-accent:      #ffffff;
+  --overlay:        rgba(10, 14, 26, 0.84);
+  --overlay-border: rgba(255, 255, 255, 0.16);
+  --on-overlay:     #f1f5f9;
+
   /* Effects */
   --shadow-sm:      0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md:      0 4px 16px rgba(15, 23, 42, 0.08);
@@ -42,6 +48,7 @@
 
   /* Gradients */
   --gradient-hero:  radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
+  --gradient-cta:   linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
   --gradient-card:  linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%);
 }
 

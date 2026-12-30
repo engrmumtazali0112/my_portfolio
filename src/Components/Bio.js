@@ -6,7 +6,7 @@ import profileData from "../data/profileData";
 import "./BioStyle.css";
 
 const Bio = () => {
-  const { currentRole, stats } = profileData;
+  const { currentRole } = profileData;
 
   return (
     <section className="bio-section">
@@ -57,15 +57,6 @@ const Bio = () => {
               Read my full story <FaArrowRight aria-hidden="true" />
             </Link>
           </div>
-        </div>
-
-        <div className="bio-stats">
-          {stats.map((s) => (
-            <div key={s.label} className="bio-stat">
-              <span className="bio-stat-value">{s.value}</span>
-              <span className="bio-stat-label">{s.label}</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -2,8 +2,8 @@
 import { Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
 import profileData from "../data/profileData";
+import PortraitCard from "./PortraitCard";
 import "./AboutContentStyles.css";
-import profileImg from "../assets/profile.jpg";
 
 const AboutContent = () => {
   const { currentRole } = profileData;
@@ -27,14 +27,10 @@ const AboutContent = () => {
         <div className="about-left">
           <div className="profile-card">
             <div className="profile-image-wrapper">
-              <div className="profile-ring"></div>
-              <div className="profile-ring-2"></div>
-              <img
-                src={profileImg}
-                className="profile-img"
+              <PortraitCard
+                compact
                 alt={`Mumtaz Ali — ${currentRole.title}`}
               />
-              
             </div>
 
             <div className="profile-info">
@@ -86,7 +82,7 @@ const AboutContent = () => {
                   <strong>Islamabad · Lahore, Pakistan</strong>. I work full-time
                   at <strong>{currentRole.company}</strong> in Rawalpindi (April
                   2026 – Present), on its B2B laboratory-supply platform. I have{" "}
-                  <strong>2+ years</strong> of experience with clients across{" "}
+                  <strong>2+ years</strong> of full-stack delivery across{" "}
                   <strong>Pakistan, Italy, and the UAE</strong>. Before this I was
                   a Full Stack AI/ML Developer at Wonder Crafts (Nov 2025 – Mar
                   2026) and a Full Stack Developer at Virevo S.r.l., Italy (Dec
@@ -182,12 +178,12 @@ const AboutContent = () => {
                   </span>{" "}
                   — building RAG systems, LLM-powered features, and vision-based
                   tools that ship to real users. Alongside my full-time
-                  role, I'm open to{" "}
-                  <strong>freelance projects</strong>,{" "}
-                  <strong>collaborations</strong>, and{" "}
-                  <strong>select opportunities</strong> in full-stack engineering,
-                  AI/ML engineering, or backend development (remote or onsite in
-                  Islamabad / Lahore).
+                  role, I'm available for{" "}
+                  <strong>select projects</strong>,{" "}
+                  <strong>freelance work</strong>, and{" "}
+                  <strong>collaborations</strong> in full-stack engineering, QA
+                  automation, AI/ML engineering, or backend development (remote
+                  or onsite in Islamabad / Lahore).
                 </p>
               </div>
             </div>
