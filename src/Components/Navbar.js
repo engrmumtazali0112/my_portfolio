@@ -15,6 +15,7 @@ const navItems = [
   { path: "/services",  label: "Services",   mega: "services" },
   { path: "/project",   label: "Projects",   mega: "projects" },
   { path: "/education", label: "Experience" },
+  { path: "/faq",       label: "FAQ" },
   { path: "/contact",   label: "Contact" },
 ];
 

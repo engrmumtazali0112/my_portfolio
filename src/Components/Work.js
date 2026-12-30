@@ -67,7 +67,7 @@ const Work = () => {
           Products in production, not concept shots.
         </h1>
         <p className="project-subheading">
-          Every project here is live, built by me, and has a full case study.
+          Selected projects, each with a full case study.
         </p>
       </div>
 
@@ -93,13 +93,14 @@ const Work = () => {
                 title={val.title}
                 text={val.text}
                 view={val.view}
-                source={val.source}
                 category={val.category}
-                year={val.year}
-                duration={val.duration}
-                stack={val.stack}
                 gallery={val.gallery}
                 liveUrl={val.liveUrl}
+                liveLabel={val.liveLabel}
+                status={val.status}
+                icon={val.icon}
+                iconName={val.iconName}
+                imgPosition={val.imgPosition}
               />
             ))
           )}

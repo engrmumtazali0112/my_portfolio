@@ -1,0 +1,150 @@
+/* src/Components/FAQ.css */
+.faq-section {
+  padding: 100px 24px;
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.faq-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.faq-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.faq-title {
+  margin: 0 0 44px;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.faq-title span {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* keeps the gradient continuous and descenders uncut when the line wraps */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 0.1em;
+}
+
+.faq-page { padding-top: 60px; } /* clears the fixed navbar on /faq */
+
+/* Cards keep their own height, so opening one does not stretch its neighbour */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.faq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-card:hover,
+.faq-card.is-open {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.faq-question {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.faq-question button {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-question button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+/* 0fr -> 1fr animates to the answer's natural height */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* keeps closed answers away from Tab and screen readers */
+  transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.faq-card.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-panel p {
+  margin: 0;
+  padding: 0 24px 24px;
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.faq-panel a,
+.faq-more a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-more {
+  margin: 32px 0 0;
+  color: var(--text-muted);
+}
+
+@media (max-width: 767px) {
+  .faq-section { padding: 70px 16px; }
+  .faq-title { margin-bottom: 28px; }
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .faq-question button { padding: 18px; }
+  .faq-panel p { padding: 0 18px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel { transition: none; }
+}

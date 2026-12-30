@@ -50,6 +50,7 @@
   --gradient-hero:  radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
   --gradient-cta:   linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
   --gradient-card:  linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%);
+  --gradient-text:  linear-gradient(90deg, #0369a1 0%, #2563eb 45%, #7c3aed 100%);
 }
 
 /* ============ DARK ============ */
@@ -92,6 +93,7 @@
   /* Gradients */
   --gradient-hero:  radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
   --gradient-card:  linear-gradient(135deg, #1e1b4b 0%, #0c4a6e 100%);
+  --gradient-text:  linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a78bfa 100%);
 }
 
 /* Smooth transitions across the app */
