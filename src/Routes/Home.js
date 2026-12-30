@@ -8,6 +8,7 @@ import ServicesSection from "../Components/ServicesSection";
 import ServicesMission from "../Components/ServicesMission";
 import Work from "../Components/Work";
 import ReviewsSection from "../Components/ReviewsSection";
+import FAQ from "../Components/FAQ";
 import Footer from "../Components/Footer";
 import "./HomeStyles.css";
 
@@ -22,6 +23,7 @@ const Home = () => {
       <ServicesMission />
       <Work />
       <ReviewsSection />
+      <FAQ />
       <Footer />
     </div>
   );

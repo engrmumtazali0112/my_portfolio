@@ -71,9 +71,137 @@ import flowLaptop from "../../assets/projects/flow-avid-care-2-laptop.png";
 import flowTablet from "../../assets/projects/flow-avid-care-3-ipad.png";
 import flowMobile from "../../assets/projects/flow-avid-care-4-iphone.png";
 
-import { FLOW_LIVE_URL } from "../WorkCardData";
+// ===== BOONDOCKS RESTAURANTS =====
+import boondocksFeature from "../../assets/projects/boondocks-feature.webp";
+import boondocksHome from "../../assets/projects/boondocks-1.webp";
+import boondocksMenu from "../../assets/projects/boondocks-2.webp";
+import boondocksItem from "../../assets/projects/boondocks-3.webp";
+import boondocksFavorites from "../../assets/projects/boondocks-4.webp";
+import boondocksOrder from "../../assets/projects/boondocks-5.webp";
+
+// ===== INSAF COMMISSION SHOP =====
+import insafFeature from "../../assets/projects/insaf-feature.webp";
+import insafHome from "../../assets/projects/insaf-1.webp";
+import insafProducts from "../../assets/projects/insaf-2.webp";
+import insafMore from "../../assets/projects/insaf-3.webp";
+import insafCart from "../../assets/projects/insaf-4.webp";
+import insafSaved from "../../assets/projects/insaf-5.webp";
+
+import { BOONDOCKS_PLAY_URL, FLOW_LIVE_URL } from "../WorkCardData";
+
+// Shared by the private client projects
+const CLIENT_CONFIDENTIALITY = {
+  title: "Commercial client work, privately maintained.",
+  text: "This is a public design and feature case study. The client's source code and internal repositories are private and are not available on public GitHub. No credentials, unpublished client documents, developer account information or private infrastructure details are shared.",
+};
+const PRIVATE_CODE = "Private client repository • not public on GitHub";
 
 const caseStudies = [
+  {
+    slug: "boondocks-restaurants",
+    accent: "#b45309",
+    title: "Boondocks Restaurants",
+    tagline: "Browse menus, save favorites, build orders, and prepare pickup requests.",
+    status: "Live on Google Play",
+    liveUrl: BOONDOCKS_PLAY_URL,
+    liveLabel: "View app",
+    sourceUrl: "",
+    category: "Android Case Study / Food & Hospitality",
+    cover: boondocksFeature,
+    hero: boondocksFeature,
+    stack: ["Android", "Mobile UI", "Menu Catalog", "Favorites", "Local Order Builder", "Pickup Requests"],
+    facts: [
+      { label: "Project type", value: "Client work • Food & Hospitality" },
+      { label: "App visuals", value: "5 screenshots • logo • feature graphic" },
+      { label: "Code access", value: PRIVATE_CODE },
+    ],
+    galleryLayout: "phones",
+    gallery: [
+      { img: boondocksFeature, title: "Feature graphic", text: "Browse. Customize. Request pickup.", shape: "landscape" },
+      { img: boondocksHome, title: "Home", text: "Menu highlight, categories and featured dishes.", shape: "portrait" },
+      { img: boondocksMenu, title: "Menu", text: "Search, category filters and a grid or list view.", shape: "portrait" },
+      { img: boondocksItem, title: "Item details", text: "Description, price and available options.", shape: "portrait" },
+      { img: boondocksFavorites, title: "Favorites", text: "Saved dishes, kept on the device.", shape: "portrait" },
+      { img: boondocksOrder, title: "Order builder", text: "Quantities, estimated subtotal and pickup review.", shape: "portrait" },
+    ],
+    overviewText:
+      "Boondocks Restaurants brings menu browsing, meal discovery, favorites, order preparation, and restaurant support together in one clean experience. Browse food categories, search dishes, review item details, customize selections, and build a pickup request directly from your phone.",
+    flow: [
+      "Browse categories or search for a dish",
+      "Open an item to see its description, price and options",
+      "Save favorites, or add the item to the order",
+      "Review quantities and the estimated subtotal",
+      "Prepare the pickup request for the restaurant",
+    ],
+    features: [
+      "Restaurant and menu information",
+      "Food categories and item details",
+      "Search and menu filters",
+      "Favorites",
+      "Local order builder",
+      "Pickup request preparation",
+      "Local request history",
+      "Frequently asked questions",
+    ],
+    confidentiality: CLIENT_CONFIDENTIALITY,
+  },
+  {
+    slug: "insaf-commission-shop",
+    accent: "#c2410c",
+    title: "INSAF Commission Shop",
+    tagline: "Browse grocery products, create inquiry lists, estimate costs, and contact INSAF COMMISSION SHOP with ease.",
+    liveUrl: "", // no Google Play URL supplied
+    sourceUrl: "",
+    category: "Android Case Study / Shopping & Lifestyle",
+    cover: insafFeature,
+    hero: insafFeature,
+    stack: ["Android", "Grocery Catalog", "Inquiry Cart", "Cost Estimator", "Grocery Checklist", "Email Inquiry"],
+    facts: [
+      { label: "Project type", value: "Client work • Shopping & Lifestyle" },
+      { label: "App visuals", value: "5 screenshots • logo • feature graphic" },
+      { label: "Code access", value: PRIVATE_CODE },
+      { label: "In-app name", value: "INSAF Grocery" },
+    ],
+    galleryLayout: "phones",
+    gallery: [
+      { img: insafFeature, title: "Feature graphic", text: "Browse, plan and email your inquiry.", shape: "landscape" },
+      { img: insafHome, title: "Home", text: "Category shortcuts, weekly restock and bulk lanes.", shape: "portrait" },
+      { img: insafProducts, title: "Products", text: "Searchable catalog with per-kg prices.", shape: "portrait" },
+      { img: insafCart, title: "Inquiry cart", text: "Quantities and an indicative total.", shape: "portrait" },
+      { img: insafSaved, title: "Saved inquiries", text: "Past inquiries, stored on the device.", shape: "portrait" },
+      { img: insafMore, title: "More", text: "Estimator, checklist, company details and FAQ.", shape: "portrait" },
+    ],
+    galleryNote: "Customer details are hidden in the saved inquiries screenshot.",
+    overviewText:
+      "INSAF Commission Shop is a grocery catalog and inquiry companion for individuals, families, retailers, restaurants and small businesses. Customers browse grocery categories, prepare retail or wholesale inquiry lists, estimate indicative order costs, organize personal shopping lists, and contact the store through their own email app to confirm current availability and pricing.",
+    flow: [
+      "Browse the catalog by category, or search for a product",
+      "Add items and quantities to the inquiry cart",
+      "Check the indicative total",
+      "Prepare the inquiry and send it from an email app",
+      "The shop confirms availability and pricing directly",
+    ],
+    productCategories: [
+      "Flour, Rice & Grains",
+      "Pulses & Lentils",
+      "Cooking Oil & Ghee",
+      "Sugar, Salt & Spices",
+      "Tea, Coffee & Beverages",
+      "Biscuits & Snacks",
+      "Sauces & Condiments",
+      "Breakfast Essentials",
+    ],
+    features: [
+      "Saved inquiries",
+      "Cost estimator",
+      "Grocery checklist",
+      "About the company",
+      "Frequently asked questions",
+      "Inquiry cart with indicative total",
+      "Prepare inquiry",
+    ],
+    confidentiality: CLIENT_CONFIDENTIALITY,
+  },
   {
     slug: "flow-by-avid-care",
     accent: "#e11d6b",

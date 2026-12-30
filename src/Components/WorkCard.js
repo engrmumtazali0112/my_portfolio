@@ -2,7 +2,7 @@
 import "./WorkCardStyles.css";
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import { FaCheck, FaExternalLinkAlt } from "react-icons/fa";
 
 const MAX_PILLS = 4;
 
@@ -42,7 +42,19 @@ const WorkCard = (props) => {
   return (
     <CardWrapper>
       <div className="project-card-image">
-        <img src={props.imgsrc} alt={props.title} loading="lazy" />
+        <img
+          src={props.imgsrc}
+          alt={props.title}
+          loading="lazy"
+          style={
+            props.imgPosition ? { objectPosition: props.imgPosition } : undefined
+          }
+        />
+        {props.status && (
+          <span className="project-card-status">
+            <FaCheck aria-hidden="true" /> {props.status}
+          </span>
+        )}
         {gallery.length > 1 && (
           <span className="project-card-gallery-count">
             {gallery.length} images
@@ -86,9 +98,13 @@ const WorkCard = (props) => {
             target="_blank"
             rel="noopener noreferrer"
             className="project-card-live"
-            aria-label={`Visit the ${props.title} site (opens in a new tab)`}
+            aria-label={
+              props.liveLabel
+                ? `${props.liveLabel}: ${props.title} (opens in a new tab)`
+                : `Visit the ${props.title} site (opens in a new tab)`
+            }
           >
-            Visit Site <FaExternalLinkAlt aria-hidden="true" />
+            {props.liveLabel || "Visit Site"} <FaExternalLinkAlt aria-hidden="true" />
           </a>
         )}
       </div>

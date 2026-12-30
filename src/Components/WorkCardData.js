@@ -16,6 +16,9 @@ import flowLaptop from "../assets/projects/flow-avid-care-2-laptop.png";
 import flowTablet from "../assets/projects/flow-avid-care-3-ipad.png";
 import flowMobile from "../assets/projects/flow-avid-care-4-iphone.png";
 
+import boondocksFeature from "../assets/projects/boondocks-feature.webp";
+import insafFeature from "../assets/projects/insaf-feature.webp";
+
 // ===== EXISTING PROJECT IMAGES =====
 import QuizGame from "../assets/QuizGame.JPG";
 import FlaskCICDDemo from "../assets/FlaskCICDDemo.JPG";
@@ -36,6 +39,10 @@ import yycPage4 from "../assets/projects/yesyoucount-page-4.png";
 
 // Flow live address: shared by the project card and the case study page
 export const FLOW_LIVE_URL = "https://frontend-production-a2d2d.up.railway.app";
+
+// Boondocks Google Play listing: shared by the card, the case study and the FAQ
+export const BOONDOCKS_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.boondocks.restaurants.food.order.enterprise.mobile";
 
 const ProjectCardData = [
   {
@@ -88,6 +95,31 @@ const ProjectCardData = [
   duration: "7 Months",
   stack: ["React", "Node.js", "MongoDB", "Stripe", "Expo"],
 },
+  {
+    imgsrc: boondocksFeature,
+    imgPosition: "left center", // keeps the logo and name in the cropped thumbnail
+    title: "Boondocks Restaurants",
+    text: "Browse menus, save favorites, build orders, and prepare pickup requests.",
+    view: "/work/boondocks-restaurants",
+    liveUrl: BOONDOCKS_PLAY_URL,
+    liveLabel: "View app",
+    status: "Live on Google Play",
+    source: "", // private client repository
+    category: "Android Case Study / Food & Hospitality",
+    categories: ["mobile"],
+    stack: ["Android", "Mobile UI", "Menu Catalog", "Favorites", "Local Order Builder", "Pickup Requests"],
+  },
+  {
+    imgsrc: insafFeature,
+    imgPosition: "left center",
+    title: "INSAF Commission Shop",
+    text: "Browse grocery products, create inquiry lists, estimate costs, and contact INSAF COMMISSION SHOP with ease.",
+    view: "/work/insaf-commission-shop",
+    source: "", // private client repository
+    category: "Android Case Study / Shopping & Lifestyle",
+    categories: ["mobile"],
+    stack: ["Android", "Grocery Catalog", "Inquiry Cart", "Cost Estimator", "Grocery Checklist", "Email Inquiry"],
+  },
   {
     imgsrc: complaintCover,
     title: "Student Complaint Management System",
