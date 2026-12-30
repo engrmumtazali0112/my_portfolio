@@ -166,6 +166,21 @@
   border-radius: 12px;
 }
 
+/* Cover for a project whose artwork is not in the repo yet */
+.cs-textcover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--gradient-cta);
+  color: var(--on-accent);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
 /* ===== SECTIONS ===== */
 .cs-section {
   margin-top: 100px;

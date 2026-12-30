@@ -76,7 +76,7 @@ const FAQS = [
   },
 ];
 
-const FAQ = () => {
+const FAQ = ({ headingLevel: Heading = "h2" }) => {
   const [openIndex, setOpenIndex] = useState(null); // one answer open at a time
   const baseId = useId();
 
@@ -84,9 +84,9 @@ const FAQ = () => {
     <section className="faq-section" aria-labelledby={`${baseId}-title`}>
       <div className="faq-wrap">
         <span className="faq-eyebrow">FAQ</span>
-        <h2 className="faq-title" id={`${baseId}-title`}>
+        <Heading className="faq-title" id={`${baseId}-title`}>
           Before you <span>start a project.</span>
-        </h2>
+        </Heading>
 
         <div className="faq-grid">
           {FAQS.map(({ q, a }, i) => {

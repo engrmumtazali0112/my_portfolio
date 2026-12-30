@@ -13,7 +13,7 @@ import {
   FaBuilding,
   FaChartLine,
 } from "react-icons/fa";
-import profileImg from "../assets/profile.jpg";
+import ProfilePicture from "./ProfilePicture";
 import "./EducationStyles.css";
 
 const Education = () => {
@@ -156,7 +156,7 @@ const experiences = [
       <div className="exp-hero">
         <div className="exp-hero-inner">
           <div className="exp-hero-photo">
-            <img src={profileImg} alt="Mumtaz Ali" />
+            <ProfilePicture />
             <span className="exp-hero-status">
               <span className="exp-hero-dot" /> Available
             </span>

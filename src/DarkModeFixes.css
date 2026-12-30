@@ -11,25 +11,18 @@ html[data-theme="dark"] #root {
 /* ===== HERO ===== */
 html[data-theme="dark"] .hero-section       { background: var(--bg); }
 html[data-theme="dark"] .hero-heading,
-html[data-theme="dark"] .hero-name,
-html[data-theme="dark"] .hero-highlight     { color: var(--text); }
+html[data-theme="dark"] .hero-name          { color: var(--text); }
 html[data-theme="dark"] .hero-subheading    { color: var(--text-body); }
-html[data-theme="dark"] .hero-image-frame   { background: var(--gradient-card); }
-html[data-theme="dark"] .hero-stat-card     { background: var(--surface); border-color: var(--border); }
 html[data-theme="dark"] .hero-stat-value    { color: var(--text); }
 html[data-theme="dark"] .hero-stat-label    { color: var(--text-muted); }
 html[data-theme="dark"] .hero-socials a     { background: var(--bg-muted); border-color: var(--border); color: var(--text-muted); }
 html[data-theme="dark"] .btn-secondary      { background: var(--surface); color: var(--text); border-color: var(--border); }
-html[data-theme="dark"] .btn-primary        { background: var(--accent); }
 
 /* ===== BIO ===== */
 html[data-theme="dark"] .bio-section        { background: var(--bg-soft); border-color: var(--border); }
 html[data-theme="dark"] .section-title,
-html[data-theme="dark"] .bio-text strong,
-html[data-theme="dark"] .bio-stat-value     { color: var(--text); }
-html[data-theme="dark"] .bio-text,
-html[data-theme="dark"] .bio-stat-label     { color: var(--text-body); }
-html[data-theme="dark"] .bio-stats          { border-top-color: var(--border); }
+html[data-theme="dark"] .bio-text strong    { color: var(--text); }
+html[data-theme="dark"] .bio-text           { color: var(--text-body); }
 
 /* ===== WORK / PROJECTS ===== */
 html[data-theme="dark"] .work-container        { background: var(--bg) !important; }

@@ -1,93 +1,100 @@
 // src/Components/Hero.js
 import React from "react";
 import { Link } from "react-router-dom";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
 import BookConsultation from "./BookConsultation";
-import { FaArrowRight, FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import profileImg from "../assets/profile.jpg";
+import PortraitCard from "./PortraitCard";
+import profileData from "../data/profileData";
+import site from "../config/site";
 import "./HeroStyle.css";
 
 const Hero = () => {
+  const { currentRole, stats, email, whatsapp, github, linkedin } = profileData;
+  const whatsappUrl = `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+    site.whatsappMessage
+  )}`;
+
   return (
     <section className="hero-section">
       <div className="hero-bg-accent" aria-hidden="true" />
 
       <div className="hero-container">
-        {/* LEFT: Text */}
+        {/* LEFT: Copy & CTAs */}
         <div className="hero-content">
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            Open to freelance, collaborations, and select opportunities
-          </div>
+          <p className="hero-eyebrow">Full-Stack Engineer • React • Node • Python</p>
 
           <h1 className="hero-heading">
             Hi, I'm <span className="hero-name">Mumtaz Ali</span>.
             <br />
-            I help teams ship{" "}
-            <span className="hero-highlight">production software</span> — web
-            apps, APIs, and AI systems.
+            I build full-stack &amp;{" "}
+            <span className="hero-nowrap">QA-verified</span> products clients can
+            trust.
           </h1>
 
           <p className="hero-subheading">
-            Based in <strong>Islamabad · Lahore</strong> and working with clients
-            across <strong>Pakistan, Italy, and the UAE</strong>. I specialize in{" "}
-            <strong>Python</strong> (Django, FastAPI),{" "}
-            <strong>JavaScript</strong> (React, Next.js, Node), and{" "}
-            <strong>applied ML</strong> (RAG, LLM integrations, computer vision) —
-            with a strong DevOps foundation (Docker, AWS, CI/CD). Currently
-            working full-time at <strong>True Blue Bio</strong> (Rawalpindi) as a{" "}
-            <strong>Full Stack QA Engineer / Full Stack Developer</strong>.
+            <strong>{currentRole.title}</strong>, working full-time at{" "}
+            <strong>{currentRole.company}</strong>. 2+ years of experience across
+            Pakistan, Italy, and the UAE, building with React, Node.js, Python,
+            and PostgreSQL, and automating QA with Playwright.
+          </p>
+
+          <p className="hero-specialty">
+            <span className="hero-specialty-label">I specialize in</span>
+            <span className="hero-specialty-value">
+              Full-Stack Web Apps &amp; QA Automation
+            </span>
           </p>
 
           <div className="hero-actions">
             <Link to="/project" className="btn-primary">
-              View Projects <FaArrowRight className="btn-arrow" />
+              View Portfolio <FiArrowDownRight aria-hidden="true" />
+            </Link>
+            <Link to="/contact" className="btn-secondary">
+              Contact Me <FiArrowUpRight aria-hidden="true" />
             </Link>
             <BookConsultation variant="ghost" />
           </div>
 
-          <div className="hero-now">
-            <span className="hero-now-dot" />
-            <span>
-              Currently at <strong>True Blue Bio</strong> (Full-Time) · Open to new projects
-            </span>
+          <div className="hero-contacts">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-contact"
+            >
+              <span className="hero-contact-label">WhatsApp</span>
+              <span className="hero-contact-value">{whatsapp}</span>
+            </a>
+            <a href={`mailto:${email}`} className="hero-contact">
+              <span className="hero-contact-label">Email</span>
+              <span className="hero-contact-value">{email}</span>
+            </a>
           </div>
 
-          <div className="hero-socials">
-            <a
-              href="https://github.com/engrmumtazali0112"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <FaGithub />
-            </a>
-            <a
-              href="https://linkedin.com/in/mumtazali12"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedin />
-            </a>
-            <a href="mailto:engrmumtazali01@gmail.com" aria-label="Email">
-              <FaEnvelope />
-            </a>
+          <div className="hero-stats">
+            {stats.map((s) => (
+              <div key={s.label} className="hero-stat">
+                <span className="hero-stat-value">{s.value}</span>
+                <span className="hero-stat-label">{s.label}</span>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* RIGHT: Visual */}
+        {/* RIGHT: Portrait */}
         <div className="hero-visual">
-          <div className="hero-image-frame">
-            <img src={profileImg} alt="Mumtaz Ali" className="hero-image" />
-          </div>
-          <div className="hero-stat-card hero-stat-1">
-            <span className="hero-stat-value">2+</span>
-            <span className="hero-stat-label">Years Experience</span>
-          </div>
-          <div className="hero-stat-card hero-stat-2">
-            <span className="hero-stat-value">22+</span>
-            <span className="hero-stat-label">Projects Shipped</span>
-          </div>
+          <PortraitCard alt="Mumtaz Ali working on a laptop at a desk">
+            <span>Clean code. Clear communication. Reliable delivery.</span>
+            <span className="hero-socials">
+              <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <FaGithub />
+              </a>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <FaLinkedin />
+              </a>
+            </span>
+          </PortraitCard>
         </div>
       </div>
     </section>

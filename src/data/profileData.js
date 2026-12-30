@@ -16,6 +16,7 @@ const profileData = {
   status: "open to freelance, collaborations, and select opportunities",
   email: "engrmumtazali01@gmail.com",
   phone: "+92 337 0690080",
+  whatsapp: "+92 347 6338292",
   linkedin: "https://linkedin.com/in/mumtazali12",
   github: "https://github.com/engrmumtazali0112",
 
@@ -30,7 +31,7 @@ const profileData = {
 
   stats: [
     { value: "2+", label: "Years Experience" },
-    { value: "20+", label: "Projects Shipped" },
+    { value: "22+", label: "Projects Shipped" },
     { value: "4", label: "Companies Served" },
     { value: "99.9%", label: "Prod Uptime" },
   ],

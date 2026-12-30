@@ -17,7 +17,9 @@ import flowTablet from "../assets/projects/flow-avid-care-3-ipad.png";
 import flowMobile from "../assets/projects/flow-avid-care-4-iphone.png";
 
 import boondocksFeature from "../assets/projects/boondocks-feature.webp";
+import boondocksIcon from "../assets/projects/boondocks-icon.webp";
 import insafFeature from "../assets/projects/insaf-feature.webp";
+import insafIcon from "../assets/projects/insaf-icon.webp";
 
 // ===== EXISTING PROJECT IMAGES =====
 import QuizGame from "../assets/QuizGame.JPG";
@@ -96,7 +98,19 @@ const ProjectCardData = [
   stack: ["React", "Node.js", "MongoDB", "Stripe", "Expo"],
 },
   {
+    imgsrc: null, // no Bloom Burst artwork in the repo yet; the card shows a text cover
+    iconName: "game",
+    title: "Bloom Burst",
+    text: "Trigger colorful chain reactions, clear stages and master endless bloom challenges.",
+    view: "/work/bloom-burst",
+    source: "",
+    category: "Games",
+    categories: ["mobile"],
+    stack: ["Android", "Mobile Game"],
+  },
+  {
     imgsrc: boondocksFeature,
+    icon: boondocksIcon,
     imgPosition: "left center", // keeps the logo and name in the cropped thumbnail
     title: "Boondocks Restaurants",
     text: "Browse menus, save favorites, build orders, and prepare pickup requests.",
@@ -105,18 +119,19 @@ const ProjectCardData = [
     liveLabel: "View app",
     status: "Live on Google Play",
     source: "", // private client repository
-    category: "Android Case Study / Food & Hospitality",
+    category: "Food & Hospitality",
     categories: ["mobile"],
     stack: ["Android", "Mobile UI", "Menu Catalog", "Favorites", "Local Order Builder", "Pickup Requests"],
   },
   {
     imgsrc: insafFeature,
+    icon: insafIcon,
     imgPosition: "left center",
-    title: "INSAF Commission Shop",
+    title: "INSAF COMMISSION SHOP",
     text: "Browse grocery products, create inquiry lists, estimate costs, and contact INSAF COMMISSION SHOP with ease.",
     view: "/work/insaf-commission-shop",
     source: "", // private client repository
-    category: "Android Case Study / Shopping & Lifestyle",
+    category: "Shopping & Lifestyle",
     categories: ["mobile"],
     stack: ["Android", "Grocery Catalog", "Inquiry Cart", "Cost Estimator", "Grocery Checklist", "Email Inquiry"],
   },

@@ -28,7 +28,18 @@
   color: var(--text);
 }
 
-.faq-title span { color: var(--accent); }
+.faq-title span {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* keeps the gradient continuous and descenders uncut when the line wraps */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 0.1em;
+}
+
+.faq-page { padding-top: 60px; } /* clears the fixed navbar on /faq */
 
 /* Cards keep their own height, so opening one does not stretch its neighbour */
 .faq-grid {

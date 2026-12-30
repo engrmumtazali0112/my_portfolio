@@ -1,6 +1,6 @@
 /* src/Routes/HomeStyles.css */
 .home-page {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
 }

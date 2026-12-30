@@ -97,7 +97,11 @@ const CaseStudy = () => {
 
           <div className="cs-hero-right">
             <div className="cs-hero-device">
-              <img src={p.hero} alt={`${p.title} preview`} />
+              {p.hero ? (
+                <img src={p.hero} alt={`${p.title} preview`} />
+              ) : (
+                <div className="cs-textcover" aria-hidden="true">{p.title}</div>
+              )}
             </div>
           </div>
         </header>
@@ -169,6 +173,7 @@ const CaseStudy = () => {
         </section>
 
         {/* ===== FLOW ===== */}
+        {p.flow && (
         <section className="cs-section">
           <span className="cs-section-eyebrow">Section 02 · Flow</span>
           <h2 className="cs-section-title">How it works</h2>
@@ -178,6 +183,7 @@ const CaseStudy = () => {
             ))}
           </ol>
         </section>
+        )}
 
         {/* ===== FEATURES (projects without a module breakdown) ===== */}
         {p.features && (

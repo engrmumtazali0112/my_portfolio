@@ -73,19 +73,19 @@ import flowMobile from "../../assets/projects/flow-avid-care-4-iphone.png";
 
 // ===== BOONDOCKS RESTAURANTS =====
 import boondocksFeature from "../../assets/projects/boondocks-feature.webp";
-import boondocksHome from "../../assets/projects/boondocks-1.webp";
-import boondocksMenu from "../../assets/projects/boondocks-2.webp";
-import boondocksItem from "../../assets/projects/boondocks-3.webp";
-import boondocksFavorites from "../../assets/projects/boondocks-4.webp";
-import boondocksOrder from "../../assets/projects/boondocks-5.webp";
+import boondocksHome from "../../assets/projects/boondocks-screen-1.webp";
+import boondocksMenu from "../../assets/projects/boondocks-screen-2.webp";
+import boondocksItem from "../../assets/projects/boondocks-screen-3.webp";
+import boondocksFavorites from "../../assets/projects/boondocks-screen-4.webp";
+import boondocksOrder from "../../assets/projects/boondocks-screen-5.webp";
 
 // ===== INSAF COMMISSION SHOP =====
 import insafFeature from "../../assets/projects/insaf-feature.webp";
-import insafHome from "../../assets/projects/insaf-1.webp";
-import insafProducts from "../../assets/projects/insaf-2.webp";
-import insafMore from "../../assets/projects/insaf-3.webp";
-import insafCart from "../../assets/projects/insaf-4.webp";
-import insafSaved from "../../assets/projects/insaf-5.webp";
+import insafHome from "../../assets/projects/insaf-screen-1.webp";
+import insafProducts from "../../assets/projects/insaf-screen-2.webp";
+import insafMore from "../../assets/projects/insaf-screen-3.webp";
+import insafCart from "../../assets/projects/insaf-screen-4.webp";
+import insafSaved from "../../assets/projects/insaf-screen-5.webp";
 
 import { BOONDOCKS_PLAY_URL, FLOW_LIVE_URL } from "../WorkCardData";
 
@@ -97,6 +97,19 @@ const CLIENT_CONFIDENTIALITY = {
 const PRIVATE_CODE = "Private client repository • not public on GitHub";
 
 const caseStudies = [
+  {
+    slug: "bloom-burst",
+    accent: "#7c3aed",
+    title: "Bloom Burst",
+    tagline: "Trigger colorful chain reactions, clear stages and master endless bloom challenges.",
+    liveUrl: "",
+    sourceUrl: "",
+    category: "Android Case Study / Games",
+    hero: null, // no Bloom Burst artwork in the repo yet
+    stack: ["Android", "Mobile Game"],
+    overviewText:
+      "Bloom Burst is a mobile game built around chain reactions. Players trigger colorful bursts, clear stages and take on endless bloom challenges.",
+  },
   {
     slug: "boondocks-restaurants",
     accent: "#b45309",
@@ -148,7 +161,7 @@ const caseStudies = [
   {
     slug: "insaf-commission-shop",
     accent: "#c2410c",
-    title: "INSAF Commission Shop",
+    title: "INSAF COMMISSION SHOP",
     tagline: "Browse grocery products, create inquiry lists, estimate costs, and contact INSAF COMMISSION SHOP with ease.",
     liveUrl: "", // no Google Play URL supplied
     sourceUrl: "",
@@ -173,7 +186,7 @@ const caseStudies = [
     ],
     galleryNote: "Customer details are hidden in the saved inquiries screenshot.",
     overviewText:
-      "INSAF Commission Shop is a grocery catalog and inquiry companion for individuals, families, retailers, restaurants and small businesses. Customers browse grocery categories, prepare retail or wholesale inquiry lists, estimate indicative order costs, organize personal shopping lists, and contact the store through their own email app to confirm current availability and pricing.",
+      "INSAF COMMISSION SHOP is a grocery catalog and inquiry companion for individuals, families, retailers, restaurants and small businesses. Customers browse grocery categories, prepare retail or wholesale inquiry lists, estimate indicative order costs, organize personal shopping lists, and contact the store through their own email app to confirm current availability and pricing.",
     flow: [
       "Browse the catalog by category, or search for a product",
       "Add items and quantities to the inquiry cart",
