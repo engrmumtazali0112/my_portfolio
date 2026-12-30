@@ -1,0 +1,37 @@
+{
+  "handle": "Engrmumtazali01",
+  "notBefore": null,
+  "approval": null,
+  "tweets": [
+    {
+      "text": "New case study: Flow by Avid Care 🏥\n\nMulti-tenant care coordination — RBAC, AI-assisted drafts with human approval, eligibility checks & Stripe billing.\n\nBuilt & QA-tested with React, Node.js, PostgreSQL & Playwright.\n\n🔗 https://frontend-production-a2d2d.up.railway.app\n\n#FullStack #QA #HealthcareTech",
+      "images": [
+        {
+          "path": "src/assets/projects/flow-avid-care-1-hero.png",
+          "alt": "Flow by Avid Care on a laptop, tablet and phone: administration overview, staff access, and a sample patient's monthly review."
+        },
+        {
+          "path": "src/assets/projects/flow-avid-care-2-laptop.png",
+          "alt": "Account access review in Flow, listing demo accounts with their roles, practices and last sign-in."
+        },
+        {
+          "path": "src/assets/projects/flow-avid-care-3-ipad.png",
+          "alt": "AI Assist settings in Flow, showing add-on status and monthly document use for each practice."
+        },
+        {
+          "path": "src/assets/projects/flow-avid-care-4-iphone.png",
+          "alt": "My Work screen in Flow on a phone, with item counts and an action queue for sample patients."
+        }
+      ]
+    },
+    {
+      "text": "What I worked on: 9+ role-based suites (100+ test cases), multi-tenant isolation, Stripe + AI credit metering, and 15+ P0–P3 defects triaged."
+    },
+    {
+      "text": "AI with guardrails: Flow Operator drafts with per-item human approval, identity verification (name + DOB), zero silent chart writes."
+    },
+    {
+      "text": "Full case study: https://mumtazali-portfolio.vercel.app/work/flow-by-avid-care"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+name: X Auto Post
+
+# Sends the next approved post from scripts/x-post/posts, at most one per run.
+# A post without a matching approval is never sent. See scripts/x-post/README.md.
+
+on:
+  schedule:
+    - cron: '0 14 * * 2' # Tuesdays, 14:00 UTC (7 PM in Pakistan)
+  workflow_dispatch:
+    inputs:
+      post:
+        description: 'Post file name without .json (leave empty for the next approved post)'
+        required: false
+        type: string
+      mode:
+        description: 'dry-run sends nothing'
+        required: true
+        type: choice
+        options: [dry-run, live]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x-auto-post
+  cancel-in-progress: false
+
+env:
+  POST: ${{ inputs.post }}
+
+jobs:
+  dry-run:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Show the payload
+        run: |
+          if [ -n "$POST" ]; then set -- --post "$POST"; else set -- --next; fi
+          node scripts/x-post/post-to-x.mjs "$@" --dry-run
+
+  live:
+    if: >-
+      (github.event_name == 'schedule' || inputs.mode == 'live') &&
+      github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # records the result in posted.json
+    env:
+      X_API_KEY: ${{ secrets.X_API_KEY }}
+      X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+      X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+      X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+      X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+      X_SECRETS_PAT: ${{ secrets.X_SECRETS_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the newest posted.json, even if this run was queued
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set the commit author
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      # Reserving the post on the branch first means a later failure can stop a
+      # post from being recorded as sent, but can never cause it to be sent twice.
+      - name: Reserve the post
+        id: claim
+        run: |
+          if [ -n "$POST" ]; then set -- --post "$POST"; else set -- --next; fi
+          node scripts/x-post/post-to-x.mjs "$@" --claim
+          if ! git diff --quiet -- scripts/x-post/posted.json; then
+            git commit -m 'chore(x-post): reserve post [skip ci]' -- scripts/x-post/posted.json
+            git pull --rebase
+            git push
+          fi
+
+      - name: Send the post
+        if: steps.claim.outputs.post != ''
+        env:
+          CLAIMED: ${{ steps.claim.outputs.post }}
+        run: node scripts/x-post/post-to-x.mjs --post "$CLAIMED" --live
+
+      - name: Record the result
+        if: always() && steps.claim.outputs.post != ''
+        run: |
+          if ! git diff --quiet -- scripts/x-post/posted.json; then
+            git commit -m 'chore(x-post): record result [skip ci]' -- scripts/x-post/posted.json
+            git pull --rebase
+            git push
+          fi
