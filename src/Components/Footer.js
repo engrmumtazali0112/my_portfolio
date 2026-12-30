@@ -49,6 +49,7 @@ const Footer = () => {
                 <li><Link to="/services">Services</Link></li>
                 <li><Link to="/project">Projects</Link></li>
                 <li><Link to="/education">Experience</Link></li>
+                <li><Link to="/faq">FAQ</Link></li>
                 <li><Link to="/contact">Contact</Link></li>
               </ul>
             </div>

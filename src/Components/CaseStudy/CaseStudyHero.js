@@ -1,7 +1,7 @@
 // src/Components/CaseStudy/CaseStudyHero.js
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import { FaExternalLinkAlt, FaArrowLeft } from "react-icons/fa";
+import { FaExternalLinkAlt, FaArrowLeft, FaCheck, FaLock } from "react-icons/fa";
 import Navbar from "../Navbar";
 import Footer from "../Footer";
 import caseStudies from "./CaseStudyData";
@@ -42,6 +42,11 @@ const CaseStudy = () => {
           <div className="cs-hero-left">
             {/* Category + year + duration pills */}
             <div className="cs-pills">
+              {p.status && (
+                <span className="cs-pill cs-pill-status">
+                  <FaCheck aria-hidden="true" /> {p.status}
+                </span>
+              )}
               {p.category && (
                 <span className="cs-pill cs-pill-cat">{p.category}</span>
               )}
@@ -64,7 +69,8 @@ const CaseStudy = () => {
               ))}
             </div>
 
-            {/* CTA — Visit Site if liveUrl exists, otherwise GitHub */}
+            {/* CTA — live link if there is one, otherwise GitHub, otherwise none */}
+            {(p.liveUrl || p.sourceUrl) && (
             <div className="cs-hero-actions">
               {p.liveUrl ? (
                 <a
@@ -77,20 +83,25 @@ const CaseStudy = () => {
                 </a>
               ) : (
                 <a
-                  href={p.liveUrl || p.sourceUrl || "#"}
+                  href={p.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="cs-visit-btn"
                 >
-                  {p.liveUrl ? "View Live Site" : "View on GitHub"} <FaExternalLinkAlt />
+                  View on GitHub <FaExternalLinkAlt aria-hidden="true" />
                 </a>
               )}
             </div>
+            )}
           </div>
 
           <div className="cs-hero-right">
             <div className="cs-hero-device">
-              <img src={p.hero} alt={`${p.title} preview`} />
+              {p.hero ? (
+                <img src={p.hero} alt={`${p.title} preview`} />
+              ) : (
+                <div className="cs-textcover" aria-hidden="true">{p.title}</div>
+              )}
             </div>
           </div>
         </header>
@@ -100,10 +111,21 @@ const CaseStudy = () => {
           <section className="cs-section">
             <span className="cs-section-eyebrow">Gallery</span>
             <h2 className="cs-section-title">A look inside</h2>
-            <div className="cs-gallery">
+            <div className={`cs-gallery${p.galleryLayout ? ` cs-gallery-${p.galleryLayout}` : ""}`}>
               {p.gallery.map((g) => (
                 <figure key={g.title} className={`cs-shot cs-shot-${g.shape}`}>
-                  <img src={g.img} alt={`${p.title}: ${g.title}`} loading="lazy" />
+                  {p.galleryLayout === "phones" ? (
+                    <a
+                      href={g.img}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${p.title}: ${g.title}, full size (opens in a new tab)`}
+                    >
+                      <img src={g.img} alt={`${p.title}: ${g.title}`} loading="lazy" />
+                    </a>
+                  ) : (
+                    <img src={g.img} alt={`${p.title}: ${g.title}`} loading="lazy" />
+                  )}
                   <figcaption>
                     <strong>{g.title}</strong>
                     <span>{g.text}</span>
@@ -120,6 +142,26 @@ const CaseStudy = () => {
           <span className="cs-section-eyebrow">Section 01 · Overview</span>
           <h2 className="cs-section-title">Overview</h2>
           <p className="cs-lead">{p.overviewText}</p>
+          {p.facts && (
+            <dl className="cs-facts">
+              {p.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {p.productCategories && (
+            <>
+              <h3 className="cs-subtitle">Product categories</h3>
+              <ul className="cs-chips">
+                {p.productCategories.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </>
+          )}
           {p.overviewImg && (
             <img
               className="cs-wide"
@@ -131,6 +173,7 @@ const CaseStudy = () => {
         </section>
 
         {/* ===== FLOW ===== */}
+        {p.flow && (
         <section className="cs-section">
           <span className="cs-section-eyebrow">Section 02 · Flow</span>
           <h2 className="cs-section-title">How it works</h2>
@@ -140,8 +183,25 @@ const CaseStudy = () => {
             ))}
           </ol>
         </section>
+        )}
+
+        {/* ===== FEATURES (projects without a module breakdown) ===== */}
+        {p.features && (
+          <section className="cs-section">
+            <span className="cs-section-eyebrow">Section 03 · Features</span>
+            <h2 className="cs-section-title">What the app offers</h2>
+            <ul className="cs-features">
+              {p.features.map((f) => (
+                <li key={f}>
+                  <FaCheck aria-hidden="true" /> {f}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* ===== MODULES ===== */}
+        {p.modules && (
         <section className="cs-section">
           <span className="cs-section-eyebrow">Section 03 · Modules</span>
           <h2 className="cs-section-title">Pages and modules</h2>
@@ -168,6 +228,19 @@ const CaseStudy = () => {
             </article>
           ))}
         </section>
+        )}
+
+        {/* ===== CLIENT CONFIDENTIALITY ===== */}
+        {p.confidentiality && (
+          <aside className="cs-private" aria-label="Client confidentiality">
+            <FaLock className="cs-private-icon" aria-hidden="true" />
+            <div>
+              <span className="cs-private-label">Client confidentiality</span>
+              <h2>{p.confidentiality.title}</h2>
+              <p>{p.confidentiality.text}</p>
+            </div>
+          </aside>
+        )}
 
         {/* ===== BOTTOM CTA ===== */}
         <section className="cs-bottom-cta">
